@@ -25,6 +25,18 @@ export const projects = [
     featured: true,
   },
   {
+    slug: "pix-3d-tracking-realtime",
+    title: "PIX 3D Tracking Realtime",
+    category: "Open Source · Real-Time Motion Capture",
+    year: "2026",
+    status: "v0.1.0 · MIT",
+    blurb: "An open-source, affordable motion-capture workflow for solo creators and small studios. Tracks hand and face landmarks from a webcam, DSLR, or phone camera (up to 4K), streams motion data over UDP into a custom Blender add-on to animate a rigged 3D character live, and supports importing recorded tracking data.",
+    tools: ["Python", "OpenCV", "MediaPipe", "Blender", "UDP", "MIT"],
+    href: null,
+    github: "https://github.com/Gowtham1745/PIX-3D-Tracking-Realtime",
+    featured: true,
+  },
+  {
     slug: "pandora-unreal-environment",
     title: "Pandora-Inspired Environment",
     category: "CGI/VFX · Real-Time",
