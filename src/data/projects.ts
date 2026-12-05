@@ -28,6 +28,7 @@ export interface Project {
   tools: string[];
   heroImage: string;
   href: string;
+  github?: string;
   objectives: string[];
   workflow: string[];
   sections: ProjectSection[];
