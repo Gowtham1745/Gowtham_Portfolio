@@ -17,20 +17,20 @@ const skillGroups = [
   { number: '03', label: 'Visualization', items: ['Unreal Engine 5.4', 'Blender', 'Nuke', 'After Effects'] },
   { number: '04', label: 'Operations', items: ['SAP', 'Shipment documentation', 'MTC / Heat Numbers / RT', 'International logistics'] },
 ];
-const projectMedia: Record<string, { type: 'image' | 'video'; src: string }> = {
-  'pix-3d-tracking-realtime': { type: 'video', src: `${base}media/projects/PIX_3D_optimized_media_pack/pix-3d/01-character-animation.mp4` },
+const projectMedia: Record<string, { type: 'image' | 'video'; src: string; poster?: string }> = {
+  'pix-3d-tracking-realtime': { type: 'video', src: `${base}media/projects/PIX_3D_optimized_media_pack/pix-3d/01-character-animation.mp4`, poster: `${base}media/projects/PIX_3D_optimized_media_pack/pix-3d/17-character-final.webp` },
   'abhyaas-uav-s-duct': { type: 'image', src: `${base}media/cover.jpeg` },
   'rc-aircraft': { type: 'image', src: `${base}media/projects/rc-aircraft/1.jpeg` },
-  'pandora-unreal-environment': { type: 'video', src: `${base}media/projects/pandora/environment-art.mp4` },
-  'the-horizon': { type: 'video', src: `${base}media/projects/pandora/the-horizon.mp4` },
-  'ancient-stillness': { type: 'video', src: `${base}media/projects/pandora/ancient-stillness.mp4` },
+  'pandora-unreal-environment': { type: 'video', src: `${base}media/projects/pandora/environment-art.mp4`, poster: `${base}media/cover.jpeg` },
+  'the-horizon': { type: 'video', src: `${base}media/projects/pandora/the-horizon.mp4`, poster: `${base}media/cover.jpeg` },
+  'ancient-stillness': { type: 'video', src: `${base}media/projects/pandora/ancient-stillness.mp4`, poster: `${base}media/cover.jpeg` },
   'contra-rotating-vawt': { type: 'image', src: `${base}media/projects/vawt.jpeg` },
   'drone-additive-manufacturing': { type: 'image', src: `${base}media/projects/drone/3.jpeg` },
   'ev-battery-motor-design': { type: 'image', src: `${base}media/projects/ev-design/1.jpeg` },
-  'character-creation-rigging-animation': { type: 'video', src: `${base}media/projects/blender/character-animation.mp4` },
-  'ocean-simulation-nuke': { type: 'video', src: `${base}media/projects/nuke/ocean-simulation.mp4` },
-  'structure-to-dust': { type: 'video', src: `${base}media/projects/blender/structure-to-dust.mp4` },
-  'sci-fi-cgi-scene': { type: 'video', src: `${base}media/projects/blender/scifi-cgi.mp4` },
+  'character-creation-rigging-animation': { type: 'video', src: `${base}media/projects/blender/character-animation.mp4`, poster: `${base}media/projects/blender/char-turnaround-1.jpeg` },
+  'ocean-simulation-nuke': { type: 'video', src: `${base}media/projects/nuke/ocean-simulation.mp4`, poster: `${base}media/cover.jpeg` },
+  'structure-to-dust': { type: 'video', src: `${base}media/projects/blender/structure-to-dust.mp4`, poster: `${base}media/projects/blender/3.jpeg` },
+  'sci-fi-cgi-scene': { type: 'video', src: `${base}media/projects/blender/scifi-cgi.mp4`, poster: `${base}media/projects/blender/4.jpeg` },
 };
 const featuredHighlights = [
   { title: 'NVIDIA AI PC Day — Overall Champion', category: 'Achievement · NVIDIA RTX', year: '2026', image: `${base}media/Nvidia%20Award/1.jpeg`, alt: 'NVIDIA AI PC Day Overall Champion achievement', blurb: 'Industry-grade CGI and simulation powered by NVIDIA RTX, recognised through an end-to-end production pipeline, cinema-quality visuals, and professional-level rendering workflow.', href: '#achievements', action: 'View achievement', featured: true },
@@ -133,7 +133,7 @@ const certifications = [['ANSYS Virtual Intern in Fluid Dynamics', 'Computationa
 
   
 
-  <section id="projects" class="section projects-section"><div class="shell"><div class="section-head"><div><p class="eyebrow">Selected work</p><h2 class="section-title mt-5">Projects Across Aerospace, Design & Visualization</h2></div><p class="section-note">This project collection documents my work in aeronautical design, UAV and RC aircraft development, electric-vehicle battery and motor design, additive manufacturing, CFD analysis, and digital visualization, with each project showing the tools and methods used to move an idea into a practical result.</p></div><div class="project-grid">{secondaryProjects.slice(0, 2).map((project, index) => { const media = projectMedia[project.slug]; return (<article class:list={['project-card', `project-card-${project.slug}`, { 'project-card-featured': index === 0 }]}><div class="project-category">{project.category}</div><div class="project-image">{media?.type === 'video' ? <video data-src={media.src} muted loop playsinline controls preload="none" aria-label={`${project.title} video preview`}></video> : media ? <img src={media.src} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /> : <div class="project-placeholder"><span>PROJECT<br />MEDIA</span><i></i></div>}</div><div class="project-body"><div class="project-number">0{index + 1} / {project.year}</div><h3>{project.title}</h3><p>{project.blurb}</p><div class="project-footer"><div class="project-tools">{project.tools.slice(0, 3).map((tool) => <span>{tool}</span>)}</div>{project.github ? <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>GitHub <span>↗</span></a> : project.href ? <a href={`${base}${project.href.replace(/^\//, "")}`} aria-label={`Read ${project.title} project`}>View <span>↗</span></a> : <span class="project-status">Project overview</span>}</div></div></article>); })}</div><details class="section-more projects-more"><summary><span class="more-label-closed">See more projects</span><span class="more-label-open">Show fewer projects</span></summary><div class="project-grid project-grid-more">{secondaryProjects.slice(2).map((project, index) => { const media = projectMedia[project.slug]; return (<article class:list={['project-card', `project-card-${project.slug}`]}><div class="project-category">{project.category}</div><div class="project-image">{media?.type === 'video' ? <video data-src={media.src} muted loop playsinline preload="none" aria-label={`${project.title} video preview`}></video> : media ? <img src={media.src} alt="" loading="lazy" decoding="async" /> : <div class="project-placeholder"><span>PROJECT<br />MEDIA</span><i></i></div>}</div><div class="project-body"><div class="project-number">MORE · 0{index + 1}</div><h3>{project.title}</h3><p>{project.blurb}</p><div class="project-footer"><div class="project-tools">{project.tools.slice(0, 3).map((tool) => <span>{tool}</span>)}</div>{project.github ? <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>GitHub <span>↗</span></a> : project.href ? <a href={`${base}${project.href.replace(/^\//, "")}`} aria-label={`Read ${project.title} project`}>View <span>↗</span></a> : <span class="project-status">Project overview</span>}</div></div></article>); })}</div></details></div></section>
+  <section id="projects" class="section projects-section"><div class="shell"><div class="section-head"><div><p class="eyebrow">Selected work</p><h2 class="section-title mt-5">Projects Across Aerospace, Design & Visualization</h2></div><p class="section-note">This project collection documents my work in aeronautical design, UAV and RC aircraft development, electric-vehicle battery and motor design, additive manufacturing, CFD analysis, and digital visualization, with each project showing the tools and methods used to move an idea into a practical result.</p></div><div class="project-grid">{secondaryProjects.slice(0, 2).map((project, index) => { const media = projectMedia[project.slug]; return (<article class:list={['project-card', `project-card-${project.slug}`, { 'project-card-featured': index === 0 }]}><div class="project-category">{project.category}</div><div class="project-image">{media?.type === 'video' ? <video data-src={media.src} poster={media.poster} muted loop playsinline controls preload="none" aria-label={`${project.title} video preview`}></video> : media ? <img src={media.src} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /> : <div class="project-placeholder"><span>PROJECT<br />MEDIA</span><i></i></div>}</div><div class="project-body"><div class="project-number">0{index + 1} / {project.year}</div><h3>{project.title}</h3><p>{project.blurb}</p><div class="project-footer"><div class="project-tools">{project.tools.slice(0, 3).map((tool) => <span>{tool}</span>)}</div>{project.github ? <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>GitHub <span>↗</span></a> : project.href ? <a href={`${base}${project.href.replace(/^\//, "")}`} aria-label={`Read ${project.title} project`}>View <span>↗</span></a> : <span class="project-status">Project overview</span>}</div></div></article>); })}</div><details class="section-more projects-more"><summary><span class="more-label-closed">See more projects</span><span class="more-label-open">Show fewer projects</span></summary><div class="project-grid project-grid-more">{secondaryProjects.slice(2).map((project, index) => { const media = projectMedia[project.slug]; return (<article class:list={['project-card', `project-card-${project.slug}`]}><div class="project-category">{project.category}</div><div class="project-image">{media?.type === 'video' ? <video data-src={media.src} poster={media.poster} muted loop playsinline controls preload="none" aria-label={`${project.title} video preview`}></video> : media ? <img src={media.src} alt="" loading="lazy" decoding="async" /> : <div class="project-placeholder"><span>PROJECT<br />MEDIA</span><i></i></div>}</div><div class="project-body"><div class="project-number">MORE · 0{index + 1}</div><h3>{project.title}</h3><p>{project.blurb}</p><div class="project-footer"><div class="project-tools">{project.tools.slice(0, 3).map((tool) => <span>{tool}</span>)}</div>{project.github ? <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>GitHub <span>↗</span></a> : project.href ? <a href={`${base}${project.href.replace(/^\//, "")}`} aria-label={`Read ${project.title} project`}>View <span>↗</span></a> : <span class="project-status">Project overview</span>}</div></div></article>); })}</div></details></div></section>
   <section id="experience" class="section timeline-section"><div class="shell"><div class="section-head"><div><p class="eyebrow">Experience</p><h2 class="section-title mt-5">Professional Experience & Internships</h2></div><p class="section-note">My experience combines my current sourcing responsibilities at AMPO Valves India with earlier internships and independent projects in aerospace systems, electric-vehicle design, CAD, simulation, aircraft development, and 3D visualization.</p></div><div class="timeline">{experience.filter((job) => job.featured).map((job) => (<article class:list={["timeline-item", { "timeline-item-featured": job.featured }]}><div class="timeline-date">{job.date}</div><div class="timeline-marker"></div><div class="timeline-content">{job.featured && <div class="timeline-current-badge"><span class="timeline-status-dot"></span> CURRENT ROLE</div>}<p class="timeline-type">{job.type}</p><h3>{job.role}</h3><p class="timeline-org">{job.org}</p>{job.featured && <div class="timeline-tags">{job.tags.map((tag) => <span>{tag}</span>)}</div>}{job.featured && <p class="timeline-focus">Working across sourcing operations, international coordination, quality documentation, and engineering support.</p>}<ul>{job.points.map((point) => <li>{point}</li>)}</ul></div></article>))}</div><details class="section-more experience-more"><summary><span class="more-label-closed">See previous experience (3)</span><span class="more-label-open">Hide previous roles</span></summary><div class="timeline timeline-previous">{experience.filter((job) => !job.featured).map((job) => (<article class:list={["timeline-item", { "timeline-item-featured": job.featured }]}><div class="timeline-date">{job.date}</div><div class="timeline-marker"></div><div class="timeline-content">{job.featured && <div class="timeline-current-badge"><span class="timeline-status-dot"></span> CURRENT ROLE</div>}<p class="timeline-type">{job.type}</p><h3>{job.role}</h3><p class="timeline-org">{job.org}</p>{job.featured && <div class="timeline-tags">{job.tags.map((tag) => <span>{tag}</span>)}</div>}{job.featured && <p class="timeline-focus">Working across sourcing operations, international coordination, quality documentation, and engineering support.</p>}<ul>{job.points.map((point) => <li>{point}</li>)}</ul></div></article>))}</div></details></div></section>
   <section id="skills" class="section skills-section">
     <div class="shell">
@@ -461,69 +461,79 @@ const certifications = [['ANSYS Virtual Intern in Fluid Dynamics', 'Computationa
 </style>
 
 <script>
-  // Load previews near the viewport, but never start playback automatically.
+  // Video files are loaded only after an explicit play request. This keeps the page light on mobile.
   const lazyProjectVideos = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-src]'));
   let activeProjectVideo: HTMLVideoElement | null = null;
 
+  const pauseProjectVideo = (video: HTMLVideoElement) => {
+    if (!video.paused) video.pause();
+    if (activeProjectVideo === video) activeProjectVideo = null;
+  };
+
   const loadProjectVideo = (video: HTMLVideoElement) => {
-    if (video.dataset.loaded || !video.dataset.src) return;
-    video.src = video.dataset.src;
+    if (video.dataset.loaded === 'true') return;
+    const source = video.dataset.src;
+    if (!source) return;
+    video.src = source;
     video.dataset.loaded = 'true';
     video.load();
   };
 
-  const pauseProjectVideo = (video: HTMLVideoElement) => {
-    video.pause();
-    if (activeProjectVideo === video) activeProjectVideo = null;
-  };
-
-  // Playback is user-initiated through the native video controls only.
   lazyProjectVideos.forEach((video) => {
+    const wrapper = video.closest<HTMLElement>('.project-image');
+    if (!wrapper) return;
+    const playButton = document.createElement('button');
+    playButton.type = 'button';
+    playButton.className = 'video-preview-trigger';
+    playButton.textContent = 'Play video preview';
+    playButton.setAttribute('aria-label', `Play ${video.getAttribute('aria-label') || 'project'}`);
+    wrapper.append(playButton);
+
+    playButton.addEventListener('click', async () => {
+      playButton.disabled = true;
+      playButton.textContent = 'Loading preview…';
+      loadProjectVideo(video);
+      try {
+        await video.play();
+        playButton.hidden = true;
+      } catch {
+        playButton.disabled = false;
+        playButton.textContent = video.error ? 'Retry video' : 'Tap to play preview';
+      }
+    });
+
     video.addEventListener('play', () => {
       if (document.hidden) {
         video.pause();
         return;
       }
-      if (activeProjectVideo && activeProjectVideo !== video) {
-        pauseProjectVideo(activeProjectVideo);
-      }
+      if (activeProjectVideo && activeProjectVideo !== video) pauseProjectVideo(activeProjectVideo);
       activeProjectVideo = video;
+      playButton.hidden = true;
     });
     video.addEventListener('pause', () => {
       if (activeProjectVideo === video) activeProjectVideo = null;
+      if (!video.ended && video.dataset.loaded === 'true') playButton.hidden = false;
+    });
+    video.addEventListener('ended', () => {
+      playButton.hidden = false;
+      playButton.disabled = false;
+      playButton.textContent = 'Replay video';
     });
     video.addEventListener('error', () => {
       video.dataset.mediaError = 'true';
-      video.setAttribute('aria-label', 'This preview could not be loaded. Use the project details or try again later.');
+      playButton.hidden = false;
+      playButton.disabled = false;
+      playButton.textContent = 'Video unavailable — retry';
+      video.setAttribute('aria-label', 'This preview could not be loaded. Try again or open the project details.');
     });
   });
 
-  if ('IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        if (!(video instanceof HTMLVideoElement)) return;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
-          // Prepare the source while visible; do not call play() here.
-          loadProjectVideo(video);
-        } else {
-          pauseProjectVideo(video);
-        }
-      });
-    }, { rootMargin: '160px 0px', threshold: [0, 0.2, 0.5] });
-
-    lazyProjectVideos.forEach((video) => videoObserver.observe(video));
-  } else {
-    // Without IntersectionObserver, load the source so native controls work normally.
-    lazyProjectVideos.forEach(loadProjectVideo);
-  }
-
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) lazyProjectVideos.forEach(pauseProjectVideo);
+    if (document.hidden && activeProjectVideo) pauseProjectVideo(activeProjectVideo);
   });
-
   window.addEventListener('pagehide', () => {
-    lazyProjectVideos.forEach(pauseProjectVideo);
+    if (activeProjectVideo) pauseProjectVideo(activeProjectVideo);
   });
 </script>
 
@@ -674,4 +684,21 @@ const certifications = [['ANSYS Virtual Intern in Fluid Dynamics', 'Computationa
 @media(max-width:600px){.honors-popup-backdrop{padding:.75rem}.honors-popup{width:min(100%,420px);max-height:calc(100dvh - 1.5rem);overflow-y:auto;padding:1.05rem .9rem .9rem;border-radius:16px}.honors-popup-topline{padding-right:2.5rem}.honors-popup-badge{gap:.38rem;font-size:.52rem;letter-spacing:.08em}.honors-medal{width:1.2rem;height:1.2rem;font-size:.58rem}.honors-slides{min-height:0;margin-top:.85rem}.honors-slide{position:absolute;grid-template-columns:1fr;gap:.85rem;transform:translateY(12px) scale(.99)}.honors-slide.is-active{position:relative}.honors-slide-image{height:clamp(150px,31vh,230px);min-height:150px}.honors-slide-content{padding:0 .1rem}.honors-popup-kicker{font-size:.55rem}.honors-slide-content h2{font-size:clamp(1.55rem,7vw,2rem);margin-top:.35rem}.honors-popup-sport{font-size:.83rem;margin-top:.28rem}.honors-popup-copy{font-size:.72rem;line-height:1.5;margin-top:.65rem}.honors-popup-footer{font-size:.46rem;margin-top:.7rem;padding-top:.55rem}.honors-popup-controls{margin-top:.7rem}.honors-slide-arrow{width:2rem;height:2rem}.honors-resume-button{margin-top:.75rem;padding:.68rem;font-size:.64rem}.honors-popup-close{top:.55rem;right:.55rem;width:2rem;height:2rem}}
 @media(min-width:601px) and (max-width:850px){.honors-popup{width:min(94vw,680px);padding:1.25rem}.honors-slides{min-height:260px}.honors-slide-image{height:260px;min-height:260px}.honors-slide{gap:1rem}.honors-slide-content h2{font-size:clamp(1.65rem,4vw,2.2rem)}}
 @media(prefers-reduced-motion:reduce){.honors-popup-backdrop,.honors-popup,.honors-slide-image img{animation:none}.honors-slide,.honors-slide-arrow,.honors-slide-dot,.honors-popup-close,.honors-resume-button{transition:none}}
+</style>
+
+<style>
+  .project-image { position: relative; }
+  .project-image video { display: block; width: 100%; height: 100%; object-fit: cover; background: #07111a; }
+  .video-preview-trigger {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 3; border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+    padding: .72rem 1rem; color: #fff; background: rgba(7,17,26,.82);
+    backdrop-filter: blur(10px); font: 600 .72rem 'IBM Plex Mono', monospace;
+    cursor: pointer; transition: background .2s ease, transform .2s ease;
+  }
+  .video-preview-trigger:hover { background: rgba(16,35,49,.96); transform: translate(-50%, -50%) scale(1.04); }
+  .video-preview-trigger:disabled { cursor: wait; opacity: .8; }
+  .video-preview-trigger[hidden] { display: none; }
+  .video-preview-trigger:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .video-preview-trigger { transition: none; } }
 </style>

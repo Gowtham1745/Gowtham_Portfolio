@@ -262,12 +262,14 @@ const nav = [
         pageSkeleton.classList.add('is-hidden');
         window.setTimeout(() => pageSkeleton.remove(), 360);
       };
-      if (document.readyState === 'complete') {
-        window.setTimeout(hideSkeleton, 120);
+      // Reveal the page as soon as its HTML and scripts are ready; never wait for every image/font.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => window.setTimeout(hideSkeleton, 100), { once: true });
       } else {
-        window.addEventListener('load', () => window.setTimeout(hideSkeleton, 120), { once: true });
+        window.setTimeout(hideSkeleton, 100);
       }
-      window.setTimeout(hideSkeleton, 5000);
+      // Safety fallback for slow devices or a script error.
+      window.setTimeout(hideSkeleton, 1800);
     </script>
     <style>
       .page-skeleton {
