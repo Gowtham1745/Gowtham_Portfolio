@@ -2124,3 +2124,98 @@ html[data-theme="royal"] .credentials-grid .achievement {
 @media (prefers-reduced-motion: reduce) {
   .section-more > summary, .section-more > summary::before { transition: none !important; }
 }
+
+
+/* MOBILE UX PASS — intentional mobile hierarchy and consistent responsive alignment */
+@media (max-width: 680px) {
+  html { scroll-padding-top: 5.2rem; }
+  body { font-size: 15px; }
+  .shell { width: calc(100% - 32px) !important; max-width: 560px; }
+  .section { padding-block: 3.35rem !important; }
+  .section-head { display: grid !important; grid-template-columns: 1fr !important; gap: .75rem !important; margin-bottom: 1.55rem !important; }
+  .section-head > div,.section-note { width: 100% !important; max-width: none !important; }
+  .section-title { max-width: 100% !important; font-size: clamp(1.8rem, 8vw, 2.45rem) !important; line-height: 1.12 !important; text-wrap: pretty; }
+  .section-note,.about-copy > p:first-child,.contact-copy > p:not(.eyebrow) { font-size: .91rem !important; line-height: 1.72 !important; overflow-wrap: anywhere; }
+
+  /* Header: compact, centered and easy to tap */
+  header { top: max(7px, env(safe-area-inset-top)) !important; width: calc(100% - 16px) !important; border-radius: 22px !important; }
+  header .shell { width: 100% !important; min-height: 54px !important; padding: .35rem .7rem !important; gap: .5rem; }
+  .brand { gap: .34rem; min-width: 0; }
+  .brand-logo { width: 29px; height: 29px; flex-basis: 29px; }
+  .brand strong { font-size: .62rem; letter-spacing: .06em; white-space: nowrap; }
+  #mobile-menu-toggle { width: 42px; height: 42px; min-width: 42px; padding: .55rem; }
+  #mobile-menu { position: absolute; top: calc(100% + 8px); left: 0; right: 0; width: 100%; max-height: min(72svh, 520px); overflow-y: auto; padding: .65rem .9rem .9rem !important; gap: .15rem !important; }
+  .mobile-nav-link { min-height: 46px; padding: .7rem .35rem !important; font-size: .9rem; }
+  main { padding-top: 4.65rem !important; }
+
+  /* Hero reading order: name → portrait → intro → actions */
+  .hero { min-height: 0 !important; overflow: clip; }
+  .hero-content { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; padding-block: 1.65rem 2.5rem !important; }
+  .hero-copy { display: contents !important; }
+  .hero-copy > .hero-eyebrow { order: 1; margin: 0 0 .65rem; }
+  .hero-copy > h1 { order: 2; width: 100%; max-width: 100% !important; margin: 0 0 1.05rem !important; font-size: clamp(2.25rem, 10.4vw, 3.45rem) !important; line-height: 1.02 !important; letter-spacing: -.06em; text-wrap: balance; }
+  .portrait-container { order: 3; width: 100%; justify-content: center !important; align-self: center !important; margin: .1rem 0 1.25rem; }
+  .hero-interactive .portrait-wrap { width: min(78vw, 292px) !important; max-width: 292px; }
+  .hero-interactive .portrait-frame-full { width: 100%; height: clamp(265px, 78vw, 350px) !important; min-height: 0 !important; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px !important; }
+  .hero-interactive .portrait-frame-full .portrait { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+  .portrait-caption { width: min(100%, 292px); margin: .65rem auto 0; padding: .62rem .85rem; font-size: .67rem; line-height: 1.45; text-align: center; }
+  .hero-copy > .hero-intro { order: 4; width: 100%; max-width: none !important; margin: 0; font-size: .94rem !important; line-height: 1.72 !important; }
+  .hero-copy > .hero-actions { order: 5; display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.2rem; }
+  .hero-actions .button { width: 100%; min-width: 0; min-height: 48px; padding: .7rem .65rem !important; font-size: .75rem; line-height: 1.25; text-align: center; white-space: normal; }
+  .hero-actions .button:first-child { grid-column: 1 / -1; }
+  .hero-copy > .hero-meta { order: 6; display: grid; grid-template-columns: 1fr; gap: .45rem; margin-top: 1rem; font-size: .75rem; }
+  .hero-copy > .follow-card { order: 7; width: 100%; margin-top: 1rem; padding: .65rem .75rem; }
+
+  .hero-wordmark { top: 57% !important; max-width: 100%; }
+  .hero-wordmark span { font-size: clamp(2.6rem, 13vw, 4.8rem) !important; letter-spacing: -.08em; }
+  .hero-orbit { width: 125vw; left: 50%; top: 60%; opacity: .35 !important; }
+
+  /* Cards and project media: one column, consistent gutters and no cramped text */
+  .featured-grid,.projects-section .project-grid,.about-grid,.skills-grid,.experience-grid,.timeline,
+  .achievement-grid,.achievement-layout,.contact-layout { grid-template-columns: minmax(0,1fr) !important; }
+  .featured-grid,.projects-section .project-grid { gap: 1rem !important; }
+  .featured-card,.project-card,.achievement-feature,.skill-detail-card,.contact-card { border-radius: 24px !important; overflow: hidden; }
+  .featured-media { aspect-ratio: 16 / 10; }
+  .featured-body { padding: 1rem 1.05rem 1.2rem !important; }
+  .featured-body h3,.projects-section .project-body h3 { font-size: 1.2rem !important; line-height: 1.25 !important; }
+  .featured-body p,.projects-section .project-body > p { font-size: .86rem !important; line-height: 1.65 !important; }
+  .projects-section .project-category { padding: 1rem 1rem .2rem !important; font-size: .62rem; }
+  .projects-section .project-image { width: calc(100% - 1.5rem) !important; height: auto !important; aspect-ratio: 16 / 10; min-height: 0 !important; margin: .65rem .75rem 0 !important; border-radius: 18px !important; }
+  .projects-section .project-image img,.projects-section .project-image video { width: 100%; height: 100%; object-fit: contain; }
+  .projects-section .project-body { padding: .9rem 1rem 1.15rem !important; }
+  .projects-section .project-footer { align-items: flex-start; flex-direction: column; gap: .75rem; }
+  .projects-section .project-tools { gap: .35rem; }
+  .projects-section .project-tools span { font-size: .62rem; padding: .3rem .55rem; }
+  .about-grid { gap: 1.15rem !important; }
+  .about-copy { min-width: 0; font-size: .9rem; line-height: 1.7; }
+  .timeline-content { padding: 1rem !important; }
+  .timeline-content h3 { font-size: 1.05rem; }
+  .timeline-content ul { padding-left: 1.1rem; font-size: .82rem; line-height: 1.65; }
+  .skills-summary { grid-template-columns: 1fr 1fr !important; }
+  .skills-summary-item { padding: .85rem .65rem !important; min-width: 0; }
+  .skill-detail-card { padding: 1rem !important; }
+  .skill-item { padding: .75rem !important; }
+  .achievement-hero-copy { padding: 1.05rem !important; }
+  .achievement-hero-copy h3 { font-size: 1.7rem !important; line-height: 1.12; }
+  .achievement-description { font-size: .82rem !important; line-height: 1.6 !important; }
+  .contact-card,.contact-card-enhanced { padding: 1.25rem 1rem !important; border-radius: 26px !important; }
+  .contact-card h2 { font-size: clamp(1.9rem, 9vw, 2.5rem) !important; line-height: 1.1; }
+  .contact-links-enhanced { display: grid; grid-template-columns: 1fr; gap: .55rem; }
+  .contact-links-enhanced a { min-height: 46px; justify-content: center; }
+  .section-more > summary,.projects-more > summary { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  footer { margin-top: 3.5rem !important; }
+  footer .shell { padding-block: 1.5rem !important; text-align: center; font-size: .75rem; }
+}
+@media (max-width: 390px) {
+  .shell { width: calc(100% - 26px) !important; }
+  .hero-copy > h1 { font-size: clamp(2.05rem, 10vw, 2.55rem) !important; }
+  .hero-actions { grid-template-columns: 1fr !important; }
+  .hero-actions .button:first-child { grid-column: auto; }
+  .hero-interactive .portrait-wrap { width: min(82vw, 270px) !important; }
+  .hero-interactive .portrait-frame-full { height: min(92vw, 320px) !important; }
+  .skills-summary { grid-template-columns: 1fr !important; }
+  .section { padding-block: 3rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wordmark,.hero-orbit { animation: none !important; }
+}
