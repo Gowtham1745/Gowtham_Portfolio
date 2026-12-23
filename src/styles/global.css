@@ -2429,3 +2429,154 @@ html[data-theme="royal"] .credentials-grid .achievement {
     font-size: .8rem !important;
   }
 }
+
+
+/* CONTACT + FEATURED LABELS — prevent adjacent text and oversized copy in the rounded panels. */
+.contact-card-enhanced {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem) !important;
+}
+.contact-copy { min-width: 0; max-width: 100%; }
+.contact-copy > .eyebrow {
+  margin: 0 0 .8rem;
+  font-size: clamp(.64rem, .25vw + .6rem, .72rem);
+  line-height: 1.4;
+}
+.contact-copy h2 {
+  max-width: 18ch;
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 3.1vw, 2.65rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.contact-copy > p:not(.eyebrow) {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(.88rem, .35vw + .8rem, 1rem) !important;
+  line-height: 1.7 !important;
+  overflow-wrap: anywhere;
+}
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem .9rem;
+  min-width: 0;
+  margin-top: 1.25rem;
+}
+.contact-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  max-width: 100%;
+  min-height: 46px;
+  padding: .72rem 1rem;
+  border-radius: 999px;
+  font-size: clamp(.8rem, .3vw + .74rem, .92rem);
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+.contact-primary-cta span { flex: 0 0 auto; }
+.contact-response-note {
+  display: block;
+  max-width: 100%;
+  color: var(--text-mid);
+  font-size: .76rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.contact-links-enhanced {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  min-width: 0;
+}
+.contact-links-enhanced a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: .75rem 1rem;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+.contact-link-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  min-width: 0;
+}
+.contact-link-label small {
+  flex: 0 0 auto;
+  font-size: .68rem;
+  line-height: 1.3;
+}
+.featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .5rem;
+  min-width: 0;
+}
+.featured-meta span {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: .28rem .58rem;
+  font-size: clamp(.62rem, .2vw + .58rem, .7rem);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .contact-card-enhanced {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
+@media (max-width: 680px) {
+  .contact-card-enhanced {
+    padding: 1.2rem !important;
+    gap: 1.2rem;
+  }
+  .contact-copy h2 {
+    max-width: 100%;
+    font-size: clamp(1.55rem, 7.2vw, 2.15rem) !important;
+    line-height: 1.14 !important;
+  }
+  .contact-copy > p:not(.eyebrow) {
+    font-size: .88rem !important;
+    line-height: 1.65 !important;
+  }
+  .contact-cta-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .55rem;
+  }
+  .contact-primary-cta {
+    width: 100%;
+    min-height: 48px;
+  }
+  .contact-response-note { padding-left: .15rem; }
+  .contact-links-enhanced { grid-template-columns: minmax(0, 1fr); }
+  .featured-meta { gap: .35rem; }
+  .featured-meta span { font-size: .64rem; }
+}
+@media (max-width: 390px) {
+  .contact-card-enhanced { padding: 1rem !important; }
+  .contact-copy h2 { font-size: 1.5rem !important; }
+  .contact-primary-cta { font-size: .8rem; }
+}
