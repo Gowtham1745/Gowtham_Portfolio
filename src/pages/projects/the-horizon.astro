@@ -32,7 +32,7 @@ const base = import.meta.env.BASE_URL;
       <h2 class="text-lg text-[var(--amber)]">Video showcase</h2>
       <p class="text-[var(--text-mid)] text-sm">A finished cinematic pass from The Horizon.</p>
       <div class="mt-5 overflow-hidden rounded-lg border border-[var(--line)] bg-black">
-        <video controls preload="metadata" class="w-full" aria-label="The Horizon cinematic video">
+        <video controls preload="none" poster={`${base}media/cover.jpeg`} class="w-full" aria-label="The Horizon cinematic video">
           <source src={`${base}media/projects/pandora/the-horizon.mp4`} type="video/mp4" />
         </video>
       </div>
