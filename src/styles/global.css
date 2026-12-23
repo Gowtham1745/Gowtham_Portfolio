@@ -2219,3 +2219,213 @@ html[data-theme="royal"] .credentials-grid .achievement {
 @media (prefers-reduced-motion: reduce) {
   .hero-wordmark,.hero-orbit { animation: none !important; }
 }
+
+
+/* RESPONSIVE CARD TYPOGRAPHY — keep all text inside rounded/glass panels on every device. */
+:where(
+  .panel,
+  .featured-card,
+  .project-card,
+  .skill-detail-card,
+  .achievement-feature,
+  .achievement-highlight-card,
+  .contact-card,
+  .contact-card-enhanced,
+  .timeline-content,
+  .skills-summary-item,
+  .achievement,
+  .follow-card,
+  .honors-popup,
+  .honors-slide-content,
+  .portrait-caption,
+  .section-more-content,
+  .project-placeholder,
+  .school-history,
+  .cert-list li
+) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+:where(
+  .panel,
+  .featured-card,
+  .project-card,
+  .skill-detail-card,
+  .achievement-feature,
+  .achievement-highlight-card,
+  .contact-card,
+  .contact-card-enhanced,
+  .timeline-content,
+  .skills-summary-item,
+  .achievement,
+  .honors-popup,
+  .honors-slide-content,
+  .section-more-content,
+  .project-placeholder,
+  .school-history,
+  .cert-list li
+) :where(h1,h2,h3,h4,h5,h6,p,li,span,a,strong,b,small,label) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+:where(
+  .panel,
+  .featured-card,
+  .project-card,
+  .skill-detail-card,
+  .achievement-feature,
+  .achievement-highlight-card,
+  .contact-card,
+  .contact-card-enhanced,
+  .timeline-content,
+  .skills-summary-item,
+  .achievement,
+  .honors-popup,
+  .honors-slide-content,
+  .section-more-content,
+  .project-placeholder,
+  .school-history,
+  .cert-list li
+) :where(h2,h3,h4) {
+  font-size: clamp(1rem, 1.15vw + .72rem, 1.45rem);
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+:where(
+  .panel,
+  .featured-card,
+  .project-card,
+  .skill-detail-card,
+  .achievement-feature,
+  .achievement-highlight-card,
+  .contact-card,
+  .contact-card-enhanced,
+  .timeline-content,
+  .skills-summary-item,
+  .achievement,
+  .honors-popup,
+  .honors-slide-content,
+  .section-more-content,
+  .project-placeholder,
+  .school-history,
+  .cert-list li
+) :where(p,li) {
+  font-size: clamp(.82rem, .32vw + .76rem, .98rem);
+  line-height: 1.65;
+}
+
+:where(
+  .panel,
+  .featured-card,
+  .project-card,
+  .skill-detail-card,
+  .achievement-feature,
+  .achievement-highlight-card,
+  .contact-card,
+  .contact-card-enhanced,
+  .timeline-content,
+  .skills-summary-item,
+  .achievement,
+  .honors-popup,
+  .honors-slide-content,
+  .section-more-content,
+  .project-placeholder,
+  .school-history,
+  .cert-list li
+) :where(img,video,svg,iframe) {
+  max-width: 100%;
+}
+
+.follow-card {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.follow-count { min-width: 0; }
+.follow-count strong {
+  font-size: clamp(1.05rem, 1.2vw + .72rem, 1.5rem);
+  line-height: 1.15;
+}
+.follow-count span {
+  font-size: clamp(.66rem, .25vw + .61rem, .76rem);
+  line-height: 1.4;
+}
+.follow-button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li) {
+    padding-inline: clamp(.8rem, 2.5vw, 1.2rem);
+  }
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li)
+    :where(h2,h3,h4) {
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+  }
+}
+
+@media (max-width: 680px) {
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li)
+    :where(h2,h3,h4) {
+    font-size: clamp(.98rem, 4.2vw, 1.2rem) !important;
+    line-height: 1.28 !important;
+  }
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li)
+    :where(p,li) {
+    font-size: clamp(.8rem, 3.35vw, .9rem) !important;
+    line-height: 1.62 !important;
+  }
+  .follow-card {
+    gap: .65rem;
+    padding: .7rem .8rem !important;
+  }
+  .follow-button {
+    min-height: 42px;
+    padding-inline: .8rem;
+    font-size: .78rem;
+  }
+}
+
+@media (max-width: 390px) {
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li)
+    :where(h2,h3,h4) {
+    font-size: .98rem !important;
+  }
+  :where(.panel,.featured-card,.project-card,.skill-detail-card,.achievement-feature,
+    .achievement-highlight-card,.contact-card,.contact-card-enhanced,.timeline-content,
+    .skills-summary-item,.achievement,.honors-popup,.honors-slide-content,
+    .section-more-content,.project-placeholder,.school-history,.cert-list li)
+    :where(p,li) {
+    font-size: .8rem !important;
+  }
+}
